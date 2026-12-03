@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Línea Roja</title>
+<meta name="description" content="Noches de circuito al volante de deportivos de verdad. Tú conduces y un piloto va a tu lado.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0d'/%3E%3Crect x='12' y='29' width='40' height='6' rx='3' fill='%23ff2d20'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Línea Roja · Noches de circuito">
+<meta property="og:description" content="Noches de circuito al volante de deportivos de verdad. Tú conduces y un piloto va a tu lado.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Chakra+Petch:wght@500;600;700&amp;display=swap">
+<style>
+/* VOICE: directo y corto, en segunda persona; habla de conducir, no de «experiencias únicas».
+   IDEA: la web es una vuelta nocturna a un circuito inventado; el scroll (o el botón) es el acelerador.
+   PICTURE: asfalto, torres de focos LED, pianos rojos y blancos, estelas de freno; fotos reales en pantallas gigantes junto a la pista.
+   COLOUR: casi negro #0b0b0d y tinta tiza #f3f1ec; un solo rojo de semáforo #ff2d20 para actuar; verde y amarillo solo en el HUD.
+   TYPE: Archivo expandida al 125 % y muy pesada para titulares; Archivo normal para leer; Chakra Petch para etiquetas del HUD.
+   LAYOUT: escenario fijo de 100svh durante la vuelta con el texto a un lado; después filas editoriales alternas, plano, horario y un pase de boxes en vivo. */
+html{background:#0b0b0d;color:#f3f1ec}
+</style>
+<script>
+  { const d = document.documentElement; if (!matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('is3d'); }
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#experiencias">Saltar al contenido</a>
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="nav">
+  <a class="brand" href="#vuelta" aria-label="Línea Roja, volver al inicio">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <span class="brand-name">Línea Roja</span>
+  </a>
+  <nav class="nav-links" aria-label="Secciones">
+    <a href="#vuelta">La vuelta</a>
+    <a href="#experiencias">Experiencias</a>
+    <a href="#noche">La noche</a>
+    <a href="#preguntas">Preguntas</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Sonido del motor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
+      <span class="sound-txt">Sonido</span>
+    </button>
+    <a class="btn btn-red btn-sm" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<main>
+  <section id="vuelta" class="flight" aria-label="Una vuelta al circuito de noche">
+    <div class="stage" id="stage">
+      <canvas id="world" aria-hidden="true"></canvas>
+      <div class="scrim" aria-hidden="true"></div>
+
+      <div class="chapter hero" data-win="-1,0,0.012,0.04">
+        <h1 class="hero-title"><span>Línea</span> <span>Roja</span></h1>
+        <span class="redline" aria-hidden="true"></span>
+        <p class="lead">Noches de circuito al volante de deportivos de verdad. Tú conduces. A tu lado, un piloto.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#reservar">Reserva tu noche</a>
+          <a class="btn btn-ghost" href="#experiencias">Ver experiencias</a>
+        </div>
+        <p class="hint"><span>Mejor con cascos.</span> <span>Desliza: se apagan los semáforos y sales.</span></p>
+        <img class="ch-img" src="img/grid.jpg" alt="Coche de carreras con los faros encendidos rodando de noche por una pista oscura" width="1600" height="900">
+      </div>
+
+      <div class="chapter ch-r" data-win="0.085,0.11,0.19,0.215">
+        <h2 class="ch-title">Pista cerrada. Solo para ti.</h2>
+        <p class="ch-text"><span data-stat="lenText">3,9 km</span> iluminados como un estadio. Doce coches por noche, ni uno más.</p>
+        <img class="ch-img" src="img/grada.jpg" alt="Circuito de noche con la tribuna iluminada y estelas de luz de los coches" loading="lazy" width="1600" height="900">
+      </div>
+
+      <div class="chapter ch-l" data-win="0.25,0.275,0.35,0.375">
+        <h2 class="ch-title">Un piloto a tu lado.</h2>
+        <p class="ch-text">Te canta la frenada, la entrada y el momento de pisar. Tú solo miras lejos.</p>
+        <img class="ch-img" src="img/piloto.jpg" alt="Piloto ajustándose el casco antes de salir a pista, en blanco y negro" loading="lazy" width="1200" height="1500">
+      </div>
+
+      <div class="chapter ch-r" data-win="0.47,0.495,0.6,0.625">
+        <h2 class="ch-title">Hasta el corte.</h2>
+        <p class="ch-text">Tercera, cuarta, quinta. La aguja entra en rojo y el motor te lo dice al oído.</p>
+        <img class="ch-img" src="img/corte.jpg" alt="Cuentavueltas iluminado en rojo con la aguja cerca del corte" loading="lazy" width="1600" height="576">
+      </div>
+
+      <div class="chapter ch-l" data-win="0.665,0.69,0.785,0.81">
+        <h2 class="ch-title">Te llevas la vuelta.</h2>
+        <p class="ch-text">Vídeo a bordo, telemetría y tu mejor tiempo. Para enseñarlo mañana.</p>
+        <img class="ch-img" src="img/barrido.jpg" alt="Coche de carreras en un barrido fotográfico, con el fondo movido por la velocidad" loading="lazy" width="1600" height="900">
+      </div>
+
+      <div class="chapter ch-end" data-win="0.925,0.95,2,3">
+        <h2 class="ch-title">Esta vuelta era gratis.</h2>
+        <p class="ch-text">La próxima, conduces tú.</p>
+        <p class="lap-result" id="lapResult" hidden></p>
+        <a class="btn btn-red btn-lg" href="#reservar">Reserva tu noche</a>
+        <img class="ch-img" src="img/niebla.jpg" alt="Coche parado en la niebla con las luces encendidas bajo una farola azul" loading="lazy" width="1600" height="900">
+      </div>
+
+      <div class="hud" id="hud" aria-hidden="true">
+        <div class="hud-lap">
+          <div class="lap-row"><span class="lbl">Vuelta</span><span class="num" id="lapNow">0:00.000</span></div>
+          <div class="lap-row best"><span class="lbl">Mejor</span><span class="num" id="lapBest">—</span></div>
+          <svg class="minimap" id="minimap"></svg>
+          <div class="corner" id="corner">Parrilla</div>
+        </div>
+        <div class="tach">
+          <div class="shift" id="shift"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="tach-svg" id="tachSvg" viewBox="0 0 200 200"></svg>
+          <div class="tach-read"><span class="num speed" id="speed">0</span><span class="unit">km/h</span></div>
+          <div class="gear" id="gear">N</div>
+        </div>
+      </div>
+
+      <div class="pedal">
+        <button class="pedal-btn" id="pedal" type="button" aria-describedby="pedalHint">
+          <span class="pedal-ring" aria-hidden="true"></span>
+          <span class="pedal-label" id="pedalLabel">Arrancar motor</span>
+        </button>
+        <span class="pedal-hint" id="pedalHint">Botón de arranque</span>
+      </div>
+
+      <a class="skip-lap" href="#experiencias">Saltar la vuelta</a>
+    </div>
+  </section>
+
+  <section id="experiencias" class="section exp">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <h2 class="h2">Tres noches distintas</h2>
+        <p class="intro">Todas empiezan igual: casco, briefing y un piloto a tu lado. Lo que cambia es cuánto conduces.</p>
+      </header>
+
+      <article class="exp-row reveal">
+        <figure class="exp-img"><img data-parallax src="img/pista.jpg" alt="Prototipo con los faros encendidos rodando de noche delante de una grada llena" loading="lazy" width="1600" height="900"></figure>
+        <div class="exp-body">
+          <h3 class="h3">Noche en pista</h3>
+          <p>Tres tandas de 15 minutos con el circuito iluminado. La primera, para aprender las referencias. La tercera, para atacar.</p>
+          <dl class="specs">
+            <div><dt>Conduces</dt><dd>45 min</dd></div>
+            <div><dt>Coche</dt><dd>Deportivo de 450 CV</dd></div>
+            <div><dt>Duración</dt><dd>3 h 30 min</dd></div>
+          </dl>
+          <div class="exp-buy">
+            <p class="price"><span>desde</span> 290 €</p>
+            <a class="btn btn-red" href="#reservar" data-pick="noche">Elegir esta noche</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-row flip reveal">
+        <figure class="exp-img"><img data-parallax src="img/puerto.jpg" alt="Carretera de montaña con curvas que sube por una ladera verde hacia el mar" loading="lazy" width="1600" height="900"></figure>
+        <div class="exp-body">
+          <h3 class="h3">Amanecer de puerto</h3>
+          <p>Ruta guiada de 140 km por carreteras de montaña. Salida a las 6:15, caravana a ritmo legal y desayuno arriba con el sol saliendo.</p>
+          <dl class="specs">
+            <div><dt>Conduces</dt><dd>140 km</dd></div>
+            <div><dt>Salida</dt><dd>6:15</dd></div>
+            <div><dt>Grupo</dt><dd>6 coches</dd></div>
+          </dl>
+          <div class="exp-buy">
+            <p class="price"><span>desde</span> 340 €</p>
+            <a class="btn btn-red" href="#reservar" data-pick="puerto">Elegir esta ruta</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp-row reveal">
+        <figure class="exp-img tall"><img data-parallax src="img/estelas.jpg" alt="Estelas de luz de coches trazando una curva del circuito al anochecer" loading="lazy" width="1200" height="1500"></figure>
+        <div class="exp-body">
+          <h3 class="h3">Resistencia</h3>
+          <p>Seis tandas, telemetría de cada vuelta y cena en boxes. Cierras la noche sentado a la derecha, con el piloto haciendo una vuelta rápida.</p>
+          <dl class="specs">
+            <div><dt>Conduces</dt><dd>90 min</dd></div>
+            <div><dt>Incluye</dt><dd>Cena en boxes</dd></div>
+            <div><dt>Duración</dt><dd>5 h</dd></div>
+          </dl>
+          <div class="exp-buy">
+            <p class="price"><span>desde</span> 690 €</p>
+            <a class="btn btn-red" href="#reservar" data-pick="resistencia">Elegir esta noche</a>
+          </div>
+        </div>
+      </article>
+      <p class="note">Marca ficticia: precios, fechas y contacto son de ejemplo.</p>
+    </div>
+  </section>
+
+  <div class="kerb" aria-hidden="true"></div>
+
+  <section id="circuito" class="section track">
+    <div class="wrap track-grid">
+      <div class="track-copy reveal">
+        <h2 class="h2">El circuito</h2>
+        <p class="intro">Una recta larga para llegar al corte, una horquilla para frenar tarde y un final rápido que se hace de noche con los focos de cara.</p>
+        <dl class="stats" id="stats">
+          <div><dt>Longitud</dt><dd><b data-count="3.92" data-dec="2">3,92</b> km</dd></div>
+          <div><dt>Curvas</dt><dd><b data-count="8">8</b></dd></div>
+          <div><dt>Recta más larga</dt><dd><b data-count="720">720</b> m</dd></div>
+          <div><dt>Desnivel</dt><dd><b data-count="13">13</b> m</dd></div>
+          <div><dt>Torres de focos</dt><dd><b data-count="75">75</b></dd></div>
+        </dl>
+      </div>
+      <figure class="map reveal">
+        <svg id="bigmap" role="img" aria-label="Plano del circuito con sus ocho curvas"></svg>
+        <ol class="map-legend" id="legend"></ol>
+      </figure>
+    </div>
+  </section>
+
+  <section id="noche" class="section night">
+    <div class="wrap">
+      <h2 class="h2 reveal">La noche, hora a hora</h2>
+    </div>
+    <div class="wrap night-grid">
+      <div class="night-photo" aria-hidden="true">
+        <img class="on" src="img/luna.jpg" alt="" loading="lazy" width="1600" height="900">
+        <img src="img/reloj.jpg" alt="" loading="lazy" width="1600" height="900">
+        <img src="img/grid.jpg" alt="" loading="lazy" width="1600" height="900">
+        <img src="img/pista.jpg" alt="" loading="lazy" width="1600" height="900">
+        <img src="img/corte.jpg" alt="" loading="lazy" width="1600" height="576">
+        <img src="img/barrido.jpg" alt="" loading="lazy" width="1600" height="900">
+        <img src="img/niebla.jpg" alt="" loading="lazy" width="1600" height="900">
+      </div>
+      <div class="night-list">
+        <ol class="timeline" id="timeline">
+          <li class="on"><time>20:30</time><div><h3 class="h4">Llegada</h3><p>Café, acreditación y tu casco. Aparcas junto al paddock.</p></div></li>
+          <li><time>21:00</time><div><h3 class="h4">Briefing</h3><p>Banderas, trazada y frenadas en la pantalla grande. Veinte minutos, sin rollo.</p></div></li>
+          <li><time>21:30</time><div><h3 class="h4">Vuelta de reconocimiento</h3><p>Detrás del coche del piloto, a ritmo suave, para ver dónde se frena.</p></div></li>
+          <li><time>21:45</time><div><h3 class="h4">Tandas</h3><p>Sales a pista con el piloto a tu lado. Entre tanda y tanda, agua y dos consejos.</p></div></li>
+          <li><time>23:15</time><div><h3 class="h4">Telemetría</h3><p>Ves tu vuelta en datos: dónde frenas tarde y dónde ganas tiempo.</p></div></li>
+          <li><time>23:45</time><div><h3 class="h4">Vuelta rápida</h3><p>Te sientas a la derecha. Conduce el piloto. Piel de gallina.</p></div></li>
+          <li><time>00:15</time><div><h3 class="h4">Salida</h3><p>Te vas con el vídeo a bordo y tu mejor tiempo en el móvil.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="reservar" class="section book">
+    <div class="wrap book-grid">
+      <form class="book-form" id="bookForm" novalidate>
+        <h2 class="h2">Reserva tu noche</h2>
+        <fieldset>
+          <legend>Experiencia</legend>
+          <div class="picks">
+            <label class="pick"><input type="radio" name="exp" value="noche" checked><span><b>Noche en pista</b><em>290 €</em></span></label>
+            <label class="pick"><input type="radio" name="exp" value="puerto"><span><b>Amanecer de puerto</b><em>340 €</em></span></label>
+            <label class="pick"><input type="radio" name="exp" value="resistencia"><span><b>Resistencia</b><em>690 €</em></span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend id="dateLegend">Noche</legend>
+          <div class="dates" id="dates"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Extras</legend>
+          <div class="extras">
+            <div class="extra stepper">
+              <span class="extra-name">Tanda extra <em>+65 € cada una</em></span>
+              <div class="step" role="group" aria-label="Tandas extra">
+                <button type="button" data-step="-1" aria-label="Quitar una tanda">−</button>
+                <output id="tandas" aria-live="polite">0</output>
+                <button type="button" data-step="1" aria-label="Añadir una tanda">+</button>
+              </div>
+            </div>
+            <label class="extra"><input type="checkbox" name="x" value="video"><span class="extra-name">Vídeo a bordo <em>+49 €</em></span></label>
+            <label class="extra"><input type="checkbox" name="x" value="pasajero"><span class="extra-name">Pasajero en la vuelta rápida <em>+60 €</em></span></label>
+            <label class="extra"><input type="checkbox" name="x" value="telemetria"><span class="extra-name">Informe de telemetría <em>+29 €</em></span></label>
+          </div>
+        </fieldset>
+        <div class="form-row">
+          <label class="field">
+            <span>Nombre para el pase</span>
+            <input name="name" id="nameIn" autocomplete="name" maxlength="26" placeholder="Tu nombre" spellcheck="false">
+          </label>
+          <label class="switch"><input type="checkbox" name="gift" id="giftIn"><span class="sw" aria-hidden="true"></span><span>Es un regalo</span></label>
+        </div>
+        <div class="total"><span>Total</span><b id="total">290 €</b></div>
+        <button class="btn btn-red btn-lg btn-block" type="submit">Reservar</button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="pass-wrap" id="passWrap">
+        <div class="pass" id="pass">
+          <div class="pass-hole" aria-hidden="true"></div>
+          <div class="pass-top">
+            <span class="brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Línea Roja</span></span>
+            <span class="pass-type">Pase de boxes</span>
+          </div>
+          <div class="pass-main">
+            <span class="pass-lbl" id="passLbl">Piloto</span>
+            <b class="pass-name" id="passName">Tu nombre</b>
+            <div class="pass-meta">
+              <div><span>Experiencia</span><b id="passExp">Noche en pista</b></div>
+              <div><span>Cuándo</span><b id="passDate">—</b></div>
+            </div>
+            <ul class="pass-extras" id="passExtras"></ul>
+          </div>
+          <div class="pass-foot">
+            <svg class="barcode" id="barcode" viewBox="0 0 240 46" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <span class="pass-no" id="passNo">LR-0000</span>
+          </div>
+          <div class="pass-sheen" aria-hidden="true"></div>
+          <div class="pass-stamp" id="passStamp" aria-hidden="true">Reservado · demo</div>
+        </div>
+        <p class="pass-cap">Tu pase se actualiza mientras eliges.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas" class="section faq">
+    <div class="wrap faq-grid">
+      <h2 class="h2 reveal">Preguntas</h2>
+      <div class="faq-list">
+        <details><summary>¿Qué carnet necesito?</summary><p>Carnet B con al menos dos años de antigüedad y 21 años cumplidos.</p></details>
+        <details><summary>¿Y si llueve?</summary><p>Se rueda igual: con agua, el piloto adapta el ritmo. Si hay tormenta, cambias la fecha sin coste.</p></details>
+        <details><summary>¿Qué pasa si toco el coche?</summary><p>Vas con seguro a todo riesgo. La franquicia es de 600 €.</p></details>
+        <details><summary>¿Puede venir alguien conmigo?</summary><p>Sí. Tu acompañante ve las tandas desde boxes y, con el extra de pasajero, se sube a la vuelta rápida.</p></details>
+        <details><summary>¿Qué ropa llevo?</summary><p>Ropa cómoda y zapatillas de suela fina. Casco, sotocasco y guantes los ponemos nosotros.</p></details>
+        <details><summary>¿Puedo regalarlo?</summary><p>Sí. El regalo vale 12 meses y la persona elige su noche.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="kerb" aria-hidden="true"></div>
+    <div class="wrap final-in">
+      <h2 class="final-title">Esta noche hay pista.</h2>
+      <a class="btn btn-red btn-lg" href="#reservar">Reserva tu noche</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#vuelta"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Línea Roja</span></a>
+    <nav class="foot-links" aria-label="Pie de página">
+      <a href="#experiencias">Experiencias</a>
+      <a href="#circuito">El circuito</a>
+      <a href="#noche">La noche</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <p class="foot-contact"><a href="mailto:hola@linearoja.example">hola@linearoja.example</a><span>+34 600 000 000</span></p>
+    <p class="foot-small">Fotografías: Unsplash. Sonido del motor sintetizado en tu navegador.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
+<script src="js/engine.js"></script>
+<script src="js/world.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
